@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import Navbar from '../../components/Navbar';
+import HeroBanner from '../../components/HeroBanner';
 import type { AdminUsersResponse } from '../../api/admin';
 import { listUsers } from '../../api/admin';
 import { Link } from 'react-router-dom';
@@ -17,8 +18,7 @@ export default function AdminUsers() {
   const qk = useMemo(() => ['admin-users', { page, limit, search, role, sortBy, order }], [page, limit, search, role, sortBy, order]);
   const { data, isLoading, isError } = useQuery<AdminUsersResponse>({
     queryKey: qk,
-    queryFn: () => listUsers({ page, limit, search: search || undefined, role: (role as any) || undefined, sortBy, order }),
-    keepPreviousData: true,
+    queryFn: () => listUsers({ page, limit, search: search || undefined, role: (role as any) || undefined, sortBy, order })
   });
 
   function toggle(field: 'name' | 'email' | 'role' | 'createdAt') {
@@ -29,7 +29,8 @@ export default function AdminUsers() {
   return (
     <div>
       <Navbar />
-      <div className="max-w-6xl mx-auto p-4">
+  <HeroBanner />
+  <div className="max-w-6xl mx-auto p-4">
         <div className="flex items-center justify-between mb-3">
           <h2 className="text-xl font-semibold">Users</h2>
           <Link to="/admin/users/create" className="px-3 py-2 rounded-md bg-emerald-500 text-gray-900 font-semibold shadow ring-1 ring-emerald-500/30 hover:bg-emerald-400">Create User</Link>
@@ -58,7 +59,7 @@ export default function AdminUsers() {
               {isLoading && <tr><td className="px-4 py-6" colSpan={5}>Loading...</td></tr>}
               {isError && <tr><td className="px-4 py-6 text-red-400" colSpan={5}>Failed to load</td></tr>}
               {data?.users?.length ? data.users.map((u) => (
-                <tr key={u.id} className="border-t border-white/10">
+                <tr key={u.id} className="border-t border-white/10 transition-transform duration-300 hover:scale-[1.02] hover:shadow-lg hover:bg-emerald-900/10">
                   <td className="px-4 py-3"><Link className="text-primary" to={`/admin/users/${u.id}`}>{u.name}</Link></td>
                   <td className="px-4 py-3">{u.email}</td>
                   <td className="px-4 py-3">{u.address}</td>

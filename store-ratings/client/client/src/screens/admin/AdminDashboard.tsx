@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import Navbar from '../../components/Navbar';
+import HeroBanner from '../../components/HeroBanner';
 import { getMetrics } from '../../api/admin';
 
 export default function AdminDashboard() {
@@ -8,7 +9,8 @@ export default function AdminDashboard() {
   return (
     <div>
       <Navbar />
-      <div className="max-w-6xl mx-auto p-4">
+  <HeroBanner />
+  <div className="max-w-6xl mx-auto p-4">
         <h2 className="text-xl font-semibold mb-3">Admin Dashboard</h2>
         {isLoading && <p>Loading...</p>}
         {isError && <p className="text-red-400">Failed to load</p>}

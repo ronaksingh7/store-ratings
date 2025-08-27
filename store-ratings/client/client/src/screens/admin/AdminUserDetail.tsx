@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { useParams } from 'react-router-dom';
 import Navbar from '../../components/Navbar';
+import HeroBanner from '../../components/HeroBanner';
 import { getUserDetail } from '../../api/admin';
 
 export default function AdminUserDetail() {
@@ -10,7 +11,8 @@ export default function AdminUserDetail() {
   return (
     <div>
       <Navbar />
-      <div style={{ maxWidth: 800, margin: '20px auto' }}>
+  <HeroBanner />
+  <div style={{ maxWidth: 800, margin: '20px auto' }}>
         <h2>User Detail</h2>
         {isLoading && <p>Loading...</p>}
         {isError && <p style={{ color: 'red' }}>Failed to load</p>}

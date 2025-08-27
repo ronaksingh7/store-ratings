@@ -1,7 +1,10 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useQuery, useQueryClient, useMutation } from '@tanstack/react-query';
 import { listStores, rateStore } from '../../api/stores';
+import type { PaginatedStores } from '../../api/stores';
+
 import Navbar from '../../components/Navbar';
+import HeroBanner from '../../components/HeroBanner';
 import Pagination from '../../components/Pagination';
 import StarRating from '../../components/StarRating';
 
@@ -16,10 +19,9 @@ export default function Stores() {
 
   const queryKey = useMemo(() => ['stores', { page, limit, searchName, searchAddress, sortBy, order }], [page, limit, searchName, searchAddress, sortBy, order]);
 
-  const { data, isLoading, isError } = useQuery({
+  const { data, isLoading, isError } = useQuery<PaginatedStores>({
     queryKey,
     queryFn: () => listStores({ page, limit, searchName, searchAddress, sortBy, order }),
-    keepPreviousData: true,
   });
 
   const mutation = useMutation({
@@ -37,6 +39,7 @@ export default function Stores() {
   return (
     <div>
       <Navbar />
+      <HeroBanner />
       <div className="max-w-6xl mx-auto p-4">
         <div className="flex items-end justify-between gap-3 mb-3">
           <h2 className="text-xl font-semibold">Stores</h2>
@@ -63,7 +66,7 @@ export default function Stores() {
                 <tr><td className="px-4 py-6 text-red-600" colSpan={4}>Failed to load</td></tr>
               )}
               {data?.data?.length ? data.data.map((s) => (
-                <tr key={s.id} className="border-t border-white/10">
+                <tr key={s.id} className="border-t border-white/10 transition-transform duration-300 hover:scale-[1.02] hover:shadow-lg hover:bg-emerald-900/10">
                   <td className="px-4 py-3 font-medium">{s.name}</td>
                   <td className="px-4 py-3">{s.address}</td>
                   <td className="px-4 py-3">{s.overallRating}</td>

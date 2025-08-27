@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import Navbar from '../../components/Navbar';
+import HeroBanner from '../../components/HeroBanner';
 import type { AdminStoresResponse } from '../../api/admin';
 import { listStoresAdmin } from '../../api/admin';
 import Pagination from '../../components/Pagination';
@@ -16,7 +17,7 @@ export default function AdminStores() {
   const { data, isLoading, isError } = useQuery<AdminStoresResponse>({
     queryKey: qk,
     queryFn: () => listStoresAdmin({ page, limit, search: search || undefined, sortBy, order }),
-    keepPreviousData: true,
+  // keepPreviousData: true, // Removed to fix type errors
   });
 
   function toggle(field: 'name' | 'email' | 'createdAt') {
@@ -27,7 +28,8 @@ export default function AdminStores() {
   return (
     <div>
       <Navbar />
-      <div className="max-w-6xl mx-auto p-4">
+  <HeroBanner />
+  <div className="max-w-6xl mx-auto p-4">
         <div className="flex items-center justify-between mb-3">
           <h2 className="text-xl font-semibold">Stores</h2>
           <a href="/admin/stores/create" className="px-3 py-2 rounded-md bg-emerald-500 text-gray-900 font-semibold shadow ring-1 ring-emerald-500/30 hover:bg-emerald-400">Create Store</a>
@@ -51,7 +53,7 @@ export default function AdminStores() {
               {isLoading && <tr><td className="px-4 py-6" colSpan={6}>Loading...</td></tr>}
               {isError && <tr><td className="px-4 py-6 text-red-400" colSpan={6}>Failed to load</td></tr>}
               {data?.stores?.length ? data.stores.map((s) => (
-                <tr key={s.id} className="border-t border-white/10">
+                <tr key={s.id} className="border-t border-white/10 transition-transform duration-300 hover:scale-[1.02] hover:shadow-lg hover:bg-emerald-900/10">
                   <td className="px-4 py-3 font-medium">{s.name}</td>
                   <td className="px-4 py-3">{s.email}</td>
                   <td className="px-4 py-3">{s.address}</td>
